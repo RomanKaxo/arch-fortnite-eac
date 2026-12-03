@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" font-family="Inter,Segoe UI,DejaVu Sans,sans-serif">
+<rect width="1200" height="320" rx="20" fill="#14161c"/>
+<text x="70" y="130" font-size="62" font-weight="700" fill="#fff">Fortnite na Arch Linuxu</text>
+<text x="70" y="185" font-size="28" fill="#aab2c0">Easy Anti-Cheat Linux v2 · Secure Boot · jádro CachyOS</text>
+<g font-size="22" fill="#fff"><rect x="70" y="222" width="230" height="52" rx="26" fill="#1793d1"/><text x="185" y="255" text-anchor="middle">Arch výchozí</text>
+<path d="M318 248h70m-14-10 14 10-14 10" stroke="#aab2c0" stroke-width="3" fill="none"/>
+<rect x="406" y="222" width="260" height="52" rx="26" fill="#2b303b"/><text x="536" y="255" text-anchor="middle">jeden restart</text>
+<path d="M684 248h70m-14-10 14 10-14 10" stroke="#aab2c0" stroke-width="3" fill="none"/>
+<rect x="772" y="222" width="200" height="52" rx="26" fill="#2b303b"/><text x="872" y="255" text-anchor="middle">hraješ</text></g>
+</svg>

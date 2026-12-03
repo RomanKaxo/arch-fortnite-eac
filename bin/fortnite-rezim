@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Jednorazovy restart do Archu s EAC jadrem CachyOS. Vychozi start se nemeni.
+set -euo pipefail
+LABEL="${FORTNITE_LABEL:-Arch Fortnite (CachyOS EAC)}"
+ENTRY="${FORTNITE_ENTRY:-cachyos-eac.conf}"
+die() { echo "Chyba: $*" >&2; exit 1; }
+
+num=$(efibootmgr | awk -v l="$LABEL" '/^Boot[0-9A-F]{4}/ && index($0,l){print substr($1,5,4); exit}')
+[ -n "$num" ] || die "v efibootmgr neni polozka '$LABEL'"
+bootctl list --no-pager 2>/dev/null | grep -qF "$ENTRY" || sudo bootctl list --no-pager | grep -qF "$ENTRY" || die "chybi polozka zavadece $ENTRY"
+
+if [ "${1:-}" = "--nanecisto" ]; then
+    echo "sudo efibootmgr --bootnext $num"
+    echo "sudo bootctl set-oneshot $ENTRY"
+    echo "systemctl reboot"
+    exit 0
+fi
+
+read -r -p "Restartovat do Fortnite rezimu? Uloz si praci. [a/N] " ok
+[ "$ok" = "a" ] || exit 0
+sudo efibootmgr --bootnext "$num" >/dev/null
+sudo bootctl set-oneshot "$ENTRY"
+systemctl reboot

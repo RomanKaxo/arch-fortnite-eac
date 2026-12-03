@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Fortnite režim
+Comment=Jednorázový restart do Archu s EAC jádrem
+Exec=/usr/local/bin/fortnite-rezim
+Terminal=true
+Icon=system-reboot
+Categories=Game;
